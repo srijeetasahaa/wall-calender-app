@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import cat from "./assets/cat_img.jpeg";
 
 const CAT_IMAGE = cat;
@@ -45,7 +45,6 @@ export default function WallCalendar(){
   const [noteInput,setNoteInput]=useState("");
   const [themeIdx,setThemeIdx]=useState(0);
   const [flipping,setFlipping]=useState(false);
-  const [flipDir,setFlipDir]=useState(1);
   const [imgLoaded,setImgLoaded]=useState(false);
   const theme=THEMES[themeIdx];
 
@@ -94,7 +93,7 @@ export default function WallCalendar(){
       setNoteInput(notes[noteKey]||"");
       setSavedMsg(false);
     }
-  },[noteKey]);
+  },[noteKey, notes]);
 
   function saveNote(){
     if(!noteKey||!noteInput.trim())return;
